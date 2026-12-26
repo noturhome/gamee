@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B080C">
+  <meta name="description" content="Ночной эфир LIL NASTY: 28 любимых игр на четырёх каналах, фоновое радио DATAMOSH / PLAZA.ONE и гирлянда под шапкой. Включай телевизор, выбирай настроение и смотри, во что сыграть.">
+  <title>LIL NASTY · Ночной эфир — любимые игры</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/games/972660-hero.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__glow"></div>
+    <div class="backdrop__grain"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top" aria-label="LIL NASTY — наверх">
+        <span class="brand__name">LIL NASTY</span>
+        <span class="brand__star" aria-hidden="true">✦</span>
+      </a>
+      <p class="header-note"><i aria-hidden="true"></i> вещаем, пока не уснёшь</p>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#about">От автора</a>
+        <div class="radio-chip" id="radioChip">
+          <button class="radio-chip__trigger" id="radioTrigger" type="button" aria-expanded="false" aria-controls="radioPanel" aria-label="DATAMOSH RADIO — открыть пульт радио" title="Пульт радио: наведи или нажми">
+            <span class="radio-chip__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="radio-chip__name"><span class="radio-chip__long" id="radioChipName">DATAMOSH RADIO</span><span class="radio-chip__short">радио</span></span>
+            <svg class="radio-chip__chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg>
+          </button>
+          <div class="radio-chip__panel" id="radioPanel">
+            <div class="radio-chip__panel-inner">
+              <div class="radio-station-tabs" role="group" aria-label="Выбрать радиостанцию">
+                <button type="button" class="radio-station-tab is-active" data-station="datamosh" aria-pressed="true">DATAMOSH</button>
+                <button type="button" class="radio-station-tab" data-station="plaza" aria-pressed="false">PLAZA.ONE</button>
+              </div>
+              <div class="radio-chip__now">
+                <div class="radio-chip__art" aria-hidden="true">
+                  <span class="radio-chip__art-fallback">FM</span>
+                  <img id="radioArt" alt="" hidden decoding="async">
+                </div>
+                <div class="radio-chip__meta">
+                  <span class="radio-chip__status" id="radioStatus" aria-live="polite">фоновое радио</span>
+                  <p class="radio-chip__track" id="radioTrack">включай радио — узнаем, что в эфире</p>
+                  <p class="radio-chip__artist" id="radioArtist">живой поток</p>
+                </div>
+              </div>
+              <div class="radio-chip__controls">
+                <button type="button" class="radio-play" id="radioToggle" aria-label="Включить DATAMOSH RADIO" aria-pressed="false">
+                  <span class="radio-play__state" aria-hidden="true">
+                    <svg class="radio-play__icon radio-play__icon--play" viewBox="0 0 24 24"><path d="M8 5.6v12.8l10.3-6.4L8 5.6Z"/></svg>
+                    <svg class="radio-play__icon radio-play__icon--pause" viewBox="0 0 24 24"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg>
+                    <span class="radio-play__spinner"></span>
+                  </span>
+                </button>
+                <label class="radio-volume">
+                  <span class="visually-hidden">Громкость радио</span>
+                  <svg class="radio-volume__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8l5 4V5.5l-5 4H4Z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.5a7.6 7.6 0 0 1 0 11"/></svg>
+                  <input id="radioVolume" type="range" min="0" max="100" step="1" value="55" autocomplete="off">
+                </label>
+                <a class="radio-chip__link" id="radioStationLink" href="https://datamosh.ru/radio" target="_blank" rel="noopener noreferrer" title="Открыть сайт радиостанции" aria-label="Открыть сайт DATAMOSH RADIO">↗</a>
+              </div>
+              <audio id="radioAudio" preload="none"></audio>
+            </div>
+          </div>
+        </div>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Включить звуки телевизора: помехи и щелчки" title="Включить звуки телевизора: помехи и щелчки">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sound-toggle__text" id="soundText">тв-звук выкл</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="garland-bar">
+    <div class="wrap garland-bar__inner">
+      <div class="garland" id="garland" aria-hidden="true"></div>
+      <button type="button" class="garland-toggle" id="garlandToggle" aria-pressed="true" aria-label="Выключить гирлянду">
+        <svg class="garland-toggle__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.4.3.7.8.7 1.3v.3h5.6v-.3c0-.5.3-1 .7-1.3A6 6 0 0 0 12 3Z"/></svg>
+        <span class="garland-toggle__text" id="garlandToggleText">гирлянда вкл</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero__intro">
+          <div class="hero__titles">
+            <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✦</span> твой вечерний телегид</p>
+            <h1 class="h1" id="hero-title"><span class="h1__wide">ночной</span> <em class="h1__serif">эфир</em></h1>
+          </div>
+          <div class="hero__aside">
+            <p class="hero__tagline">Ни одной скучной игры.<br><em>Ну почти…</em></p>
+            <p class="hero__meta"><span data-count-games>28</span> любимых игр <span>·</span> <span data-count-channels>4</span> канала <span>·</span> один пульт</p>
+          </div>
+        </div>
+
+        <div class="broadcast">
+          <div class="tv-station">
+            <div class="tv" id="tv">
+              <div class="tv__bezel">
+                <div class="tv__screen" id="tvScreen">
+                  <div class="screen__live" id="screenLive">
+                    <div class="tv__art">
+                      <img id="gameArt" src="assets/games/972660-hero.webp" alt="" width="1280" height="413" decoding="async" data-steam-id="972660" data-steam-kind="hero">
+                      <div class="tv__osd">
+                        <span class="osd-badge">
+                          <span class="osd-badge__label">канал</span>
+                          <span class="osd-badge__num" id="osdNum">01</span>
+                          <span class="osd-badge__name" id="osdName">Уют</span>
+                        </span>
+                        <span class="osd-live" aria-hidden="true">
+                          <i class="osd-live__dot"></i>
+                          <span class="osd-live__word">в эфире</span>
+                          <span class="osd-live__sep">·</span>
+                          <span id="osdClock">00:00</span>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="screen-copy">
+                      <div class="screen-copy__top">
+                        <span class="screen-copy__label" id="gameLabel">COZY CORNER</span>
+                        <span class="screen-copy__count" id="gameCounter">01 / 09</span>
+                      </div>
+                      <h2 class="game-title" id="gameTitle">Spiritfarer</h2>
+                      <p class="game-desc" id="gameDesc">Уютнейшая игра о путешествии и помощи духам. Мастхэв!</p>
+                      <div class="screen-actions">
+                        <a class="steam-btn" id="steamLink" href="https://store.steampowered.com/app/972660/" target="_blank" rel="noopener noreferrer">
+                          <span id="steamLinkLabel">Смотреть в Steam</span>
+                          <svg class="steam-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                        </a>
+                        <div class="program-nav" aria-label="Переключение программ">
+                          <button type="button" class="nav-btn nav-btn--prev" id="prevBtn" aria-label="Предыдущая программа" aria-keyshortcuts="ArrowLeft">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                          </button>
+                          <button type="button" class="nav-btn nav-btn--next" id="nextBtn" aria-label="Следующая программа" aria-keyshortcuts="ArrowRight">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <canvas class="tv__static" id="staticCanvas" width="240" height="140" aria-hidden="true"></canvas>
+                  <div class="tv__scanlines" aria-hidden="true"></div>
+                  <div class="tv__glass" aria-hidden="true"></div>
+
+                  <button type="button" class="tv__standby" id="standbyBtn" hidden aria-label="Включить телевизор">
+                    <span class="standby__mark" aria-hidden="true">✦</span>
+                    <strong>телик спит</strong>
+                    <small>нажми, чтобы включить эфир</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="tv__chin">
+                <div class="tv__brand">
+                  <b>LIL NASTY</b>
+                  <small>night broadcast · since forever</small>
+                </div>
+                <div class="tv__grille" aria-hidden="true"></div>
+                <span class="tv__led" aria-hidden="true"></span>
+                <button type="button" class="tv__power" id="powerBtn" aria-label="Выключить телевизор" aria-pressed="true" title="Выключить телевизор">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="channel-deck" id="channelDeck" role="group" aria-label="Каналы"></div>
+          </div>
+
+          <aside class="guide" aria-labelledby="guideTitle">
+            <div class="guide__head">
+              <div>
+                <p class="eyebrow">программа передач</p>
+                <h2 class="guide__title" id="guideTitle">Телегид</h2>
+              </div>
+              <div class="guide__stamp" aria-hidden="true"><span id="guideNum">01</span><small>канал</small></div>
+            </div>
+
+            <p class="guide__meta">
+              <span class="guide__dot" aria-hidden="true"></span>
+              <span id="guideMeta">канал 01 · уют</span>
+              <span class="guide__slash">/</span>
+              <span id="guideCount">9 игр</span>
+            </p>
+            <p class="guide__tagline" id="guideTagline">уют на пару вечеров</p>
+
+            <ol class="guide__list" id="guideList" aria-label="Программы канала"></ol>
+
+            <p class="guide__hint" aria-hidden="true">
+              <span><kbd>←</kbd> <kbd>→</kbd> — программы</span>
+              <span><kbd>1</kbd>–<kbd>4</kbd> — каналы</span>
+            </p>
+
+            <div class="guide__actions">
+              <button class="action-btn action-btn--random" id="randomBtn" type="button">
+                <svg class="action-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4.5" y="4.5" width="15" height="15" rx="4"/>
+                  <circle cx="9" cy="9" r="1.15" class="fill"/>
+                  <circle cx="15" cy="9" r="1.15" class="fill"/>
+                  <circle cx="12" cy="12" r="1.15" class="fill"/>
+                  <circle cx="9" cy="15" r="1.15" class="fill"/>
+                  <circle cx="15" cy="15" r="1.15" class="fill"/>
+                </svg>
+                <span>Случайный эфир</span>
+              </button>
+              <button class="action-btn action-btn--quiz" id="quizBtn" type="button">
+                <svg class="action-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 2.8 12.8 8l5.2 1.8-5.2 1.8L11 16.8l-1.8-5.2L4 9.8 9.2 8 11 2.8Z" class="fill"/>
+                  <path d="m18.4 14.2.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z" class="fill"/>
+                </svg>
+                <span>Подобрать по настроению</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="ticker-ribbon" aria-hidden="true">
+      <div class="ticker">
+        <div class="ticker__track">
+          <div class="ticker__group">
+            <span class="ticker__item"><span data-count-games>28</span> любимых игр</span><span class="ticker__star">✦</span>
+            <span class="ticker__item"><span data-count-channels>4</span> канала</span><span class="ticker__star">✦</span>
+            <span class="ticker__item">один пульт</span><span class="ticker__star">✦</span>
+            <span class="ticker__item">ни одной скучной игры — ну почти…</span><span class="ticker__star">✦</span>
+            <span class="ticker__item">на фоне — DATAMOSH / PLAZA.ONE</span><span class="ticker__star">✦</span>
+            <span class="ticker__item">оставайся на ночной сеанс</span><span class="ticker__star">✦</span>
+          </div>
+          <div class="ticker__group">
+            <span class="ticker__item"><span data-count-games>28</span> любимых игр</span><span class="ticker__star">✦</span>
+            <span class="ticker__item"><span data-count-channels>4</span> канала</span><span class="ticker__star">✦</span>
+            <span class="ticker__item">один пульт</span><span class="ticker__star">✦</span>
+            <span class="ticker__item">ни одной скучной игры — ну почти…</span><span class="ticker__star">✦</span>
+            <span class="ticker__item">на фоне — DATAMOSH / PLAZA.ONE</span><span class="ticker__star">✦</span>
+            <span class="ticker__item">оставайся на ночной сеанс</span><span class="ticker__star">✦</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap about__grid">
+        <div class="about__intro">
+          <p class="eyebrow">от автора</p>
+          <h2 class="section-title about__title" id="aboutTitle">Зачем этот <em>эфир</em>?</h2>
+          <blockquote class="about__quote">
+            «…на сборку этой коллекции у меня ушло больше времени, чем на диплом…»
+            <small>— LIL NASTY, из предисловия</small>
+          </blockquote>
+          <p class="about__lead">А теперь — слово автору. Предисловие целиком живёт в письме.</p>
+        </div>
+
+        <article class="letter" aria-label="Предисловие LIL NASTY">
+          <p>К любой работе (а учитывая, что на сборку этой коллекции у меня ушло больше времени, чем на диплом, то это точно можно назвать работой!) полагается предисловие. Поэтому! Очень надеюсь, что какая-то из этих игр поселится в твоём сердце так же надолго, как в моём, и всё это было не зря!</p>
+          <p>Также! Немного о технической части: я постаралась расположить игры в порядке от самой любимой до просто прикольной в каждом блоке (поверь, это оказалось сложнее всего (╥_╥)), но!! это не значит, что игры в конце — неприкольные, просто им не удалось покорить меня на 100%, но они всё равно заслуживают внимания!</p>
+          <p>С формальностями покончено, так что теперь…</p>
+          <p class="letter__welcome">Добро пожаловать <span>в геймерский мир LIL Nasty</span></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="footer-brand">LIL NASTY <i aria-hidden="true">✦</i> <span>ночной эфир</span></p>
+      <p class="footer-note">Сделано с любовью по мотивам презентации LIL NASTY. Кадры и обложки — из Steam и Rockstar Games. Музыка — <a href="https://datamosh.ru/radio" target="_blank" rel="noopener noreferrer">DATAMOSH RADIO</a> и <a href="https://plaza.one/" target="_blank" rel="noopener noreferrer">PLAZA.ONE</a>.</p>
+      <p class="footer-meta">вещаем без выходных <span>·</span> <span id="footerYear">2026</span></p>
+    </div>
+  </footer>
+
+  <dialog class="quiz" id="quizDialog" aria-label="Подбор игры по настроению">
+    <div class="quiz__inner">
+      <button type="button" class="quiz__close" id="quizClose" aria-label="Закрыть подбор">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="quiz__content" id="quizContent"></div>
+    </div>
+  </dialog>
+
+  <div class="visually-hidden" id="srStatus" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript">Для переключения каналов и подбора игры нужен JavaScript — включи его, пожалуйста.</p>
+  </noscript>
+</body>
+</html>
