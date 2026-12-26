@@ -1140,7 +1140,8 @@
     lights.forEach((light, index) => {
       const x = total > 1 ? 1.8 + (index / (total - 1)) * 96.4 : 50;
       const y = curve(x / 100);
-      markup += `<i class="garland__bulb" style="--x:${x.toFixed(3)}%;--y:${y.toFixed(2)}%;--bulb:${light.color};--bulb-rgb:${hexToRgb(light.color)};--delay:${((index % 9) * 0.21).toFixed(2)}s"></i>`;
+      const delay = -((index / total) * 14).toFixed(2);
+      markup += `<i class="garland__bulb" style="--x:${x.toFixed(3)}%;--y:${y.toFixed(2)}%;--bulb:${light.color};--bulb-rgb:${hexToRgb(light.color)};--delay:${delay}s"></i>`;
     });
     el.garland.innerHTML = markup;
 

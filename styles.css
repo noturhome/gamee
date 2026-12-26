@@ -1918,8 +1918,9 @@ kbd {
   font-style: normal;
   transform: translate(-50%, 0);
   transition: background 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
-  animation: garland-glow 3.4s ease-in-out infinite alternate;
+  animation: garland-glow 14s linear infinite;
   animation-delay: var(--delay, 0s);
+  will-change: filter;
 }
 .garland__bulb::before {
   content: "";
@@ -1936,6 +1937,7 @@ kbd {
   background: rgba(246, 238, 226, 0.16);
   box-shadow: none;
   opacity: 0.55;
+  filter: none;
   animation: none;
 }
 .garland.is-off .garland__wire path {
@@ -1987,8 +1989,8 @@ kbd {
   fill: rgb(var(--ch-rgb) / 0.22);
 }
 @keyframes garland-glow {
-  from { filter: brightness(0.94); }
-  to { filter: brightness(1.28); }
+  from { filter: hue-rotate(0deg) saturate(1.04) brightness(1.04); }
+  to { filter: hue-rotate(360deg) saturate(1.04) brightness(1.04); }
 }
 
 
@@ -2914,8 +2916,13 @@ kbd {
   }
   .hero__intro,
   .tv-station,
-  .guide {
+  .guide,
+  .garland__bulb {
     animation: none;
+  }
+  .garland__bulb {
+    opacity: 0.94;
+    filter: none;
   }
   .backdrop__grain {
     display: none;
