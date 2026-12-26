@@ -60,6 +60,7 @@ window.NIGHT_SHOW = {
       color: '#CC66CC',
       ink: '#260B26',
       games: [
+        { name: 'Dispatch', steamId: '2592160', desc: 'Супергеройская комедия на рабочем месте: управляй командой героев, отправляй их на вызовы и разбирайся с офисной политикой.', tags: ['story', 'choice', 'funny', 'action', 'medium'] },
         { name: 'Tangle Tower', steamId: '359510', desc: 'Детектив с харизматичными героями и странными уликами.', tags: ['mystery', 'detective', 'puzzle', 'funny', 'short', 'story'] },
         { name: 'Gibbous: A Cthulhu Adventure', steamId: '914020', desc: 'Point-and-click с юмором и лавкрафтовщиной.', tags: ['mystery', 'occult', 'funny', 'story', 'medium', 'puzzle'] },
         { name: 'Dave the Diver', steamId: '1868140', desc: 'Дайвинг + суши-ресторан — невероятно залипательно.', tags: ['ocean', 'management', 'funny', 'medium', 'explore'] },
@@ -96,8 +97,7 @@ window.NIGHT_SHOW = {
         { name: 'The Witcher 3: Wild Hunt', steamId: '292030', desc: 'Эпичное фэнтези, которое нужно пройти каждому.', tags: ['story', 'fantasy', 'magic', 'dark', 'openworld', 'action', 'long', 'choice'] },
         { name: 'Baldur’s Gate 3', steamId: '1086940', desc: 'РПГ года, безграничная свобода и невероятная глубина.', tags: ['story', 'fantasy', 'choice', 'strategy', 'long', 'magic', 'epic'] },
         { name: 'Hogwarts Legacy', steamId: '990080', desc: 'Открой Хогвартс и исполни мечту.', tags: ['magic', 'fantasy', 'explore', 'openworld', 'story', 'medium'] },
-        { name: 'Grand Theft Auto VI', asset: 'gta6', url: 'https://www.rockstargames.com/VI/', linkLabel: 'Сайт Rockstar', desc: 'Вайс-Сити, Джейсон и Лусия, пальмы, закаты и очень большие неприятности.', tags: ['story', 'action', 'openworld', 'long', 'explore', 'tension'] },
-        { name: 'Dispatch', steamId: '2592160', desc: 'Супергеройская комедия на рабочем месте: управляй командой героев, отправляй их на вызовы и разбирайся с офисной политикой.', tags: ['story', 'choice', 'funny', 'action', 'medium'] }
+        { name: 'Grand Theft Auto VI', asset: 'gta6', url: 'https://www.rockstargames.com/VI/', linkLabel: 'Сайт Rockstar', desc: 'Вайс-Сити, Джейсон и Лусия, пальмы, закаты и очень большие неприятности.', tags: ['story', 'action', 'openworld', 'long', 'explore', 'tension'] }
       ]
     }
   ],
